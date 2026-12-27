@@ -77,6 +77,15 @@ public final class SettingsActivity extends Activity {
         new String[] {"bars", "fragments", "circuits", "random"},
         new String[] {"Bars", "Fragments", "Circuits", "Random"},
         "fragments");
+    for (int k = 0; k < RenderOptions.KEYS.length; k++) {
+      addChoice(
+          content,
+          RenderOptions.TITLES[k],
+          RenderOptions.KEYS[k],
+          RenderOptions.VALUES[k],
+          RenderOptions.LABELS[k],
+          RenderOptions.DEFAULTS[k]);
+    }
     CheckBox randomize = new CheckBox(this);
     randomize.setText("Randomize all settings each time the screensaver starts");
     randomize.setTextSize(18);

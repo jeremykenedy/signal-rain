@@ -1,7 +1,9 @@
 # Architecture
 
-Signal Rain uses an Android Canvas renderer with a fixed pool of vertical streams. Each stream has a seeded depth, trail length, offset, and geometric mark pattern. Frame time drives the falling position; depth varies speed and size. Fading tails and a bright head create the rain effect without fonts or readable text.
+Signal Rain uses an Android `GLSurfaceView` and an OpenGL ES 2.0 fragment shader. The preview and DreamService share the same renderer. A full-screen triangle strip supplies the surface. Elapsed monotonic time drives the scene, without recorded video or downloaded media.
 
-The view schedules frames at approximately 30 frames per second and removes pending callbacks when stopped. Rendering uses an existing Paint and stream pool rather than allocating objects each frame. Output follows the display surface; native 4K performance is unverified.
+Signal Rain builds a glyph texture atlas from the device monospace font once per GL context. Four possible planes have separate scale, stream offsets and depth brightness. Each column has independent speed, lifetime and changing glyphs. The fragment shader combines the glyph texture, light at the head and fading trails, and optional camera parallax.
 
-The DreamService and preview share the same renderer. Preferences resolve once per session, with validated provider input and safe defaults. The settings provider exposes only app-owned visual preferences. There are no runtime dependencies, network permissions, services, or requests beyond Android framework APIs.
+`RenderOptions` supplies the additional settings values to both the native menu and settings provider. Existing option resolvers retain original preference keys. GPU surface width and frame rate have explicit bounds. A GL context can be restored after a pause. The view pauses its render thread when the preview or dream stops.
+
+The installer runs separately from the app. The Android runtime has no network permission or third-party runtime dependencies. The bundled shader and generated glyph atlas are local.

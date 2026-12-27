@@ -88,6 +88,17 @@ public final class SettingsProvider extends ContentProvider {
           "true|false",
           false
         });
+    for (int k = 0; k < RenderOptions.KEYS.length; k++) {
+      cursor.addRow(
+          new Object[] {
+            RenderOptions.KEYS[k],
+            RenderOptions.TITLES[k],
+            "choice",
+            RenderOptions.DEFAULTS[k],
+            android.text.TextUtils.join("|", RenderOptions.VALUES[k]),
+            false
+          });
+    }
     return cursor;
   }
 
@@ -103,6 +114,13 @@ public final class SettingsProvider extends ContentProvider {
         new Object[] {
           "randomize_all", Boolean.toString(preferences.getBoolean("randomize_all", false))
         });
+    for (int k = 0; k < RenderOptions.KEYS.length; k++) {
+      cursor.addRow(
+          new Object[] {
+            RenderOptions.KEYS[k],
+            preferences.getString(RenderOptions.KEYS[k], RenderOptions.DEFAULTS[k])
+          });
+    }
     return cursor;
   }
 

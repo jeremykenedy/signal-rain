@@ -1,5 +1,13 @@
 # Device verification
 
+## Version 1.1.0
+
+A Google TV API 34 emulator installed the signed 1.1.0/code2 APK with SHA-256 `c48b3b056f92516f21a01080c51c3604d3f998ddc1cbed69e7d1c7ad21986af8`. The native settings and two moving preview frames were captured and visually reviewed. The later frame retained visible streams across the display. The final phase fix uses separate random seeds for density, speed and starting position so columns keep moving independently.
+
+Host option and installer tests passed. Java line and branch coverage and installer line and branch coverage passed at 100%. The signed APK built with SDK36 tools. Documentation, privacy and style checks passed. The local ANGLE driver compiled the shader, and host GPU frames at 1, 5, 10, 20, 40, 70, 120 and 300 seconds retained visible glyphs. Physical Fire TV performance, idle activation and sustained thermal behavior remain unverified.
+
+## Historical 1.0.0 checks
+
 Device checks distinguish app rendering from the vendor's screensaver manager. An emulator preview does not prove automatic idle activation, vendor settings behavior, native 4K composition, sustained thermal behavior, or performance on physical hardware.
 
 | Platform | Device and OS | Result |

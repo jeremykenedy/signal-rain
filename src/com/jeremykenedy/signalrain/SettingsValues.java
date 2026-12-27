@@ -12,7 +12,7 @@ public final class SettingsValues {
     if ("brightness".equals(key)) return oneOf(value, "dim", "standard", "bright", "random");
     if ("glyphs".equals(key)) return oneOf(value, "bars", "fragments", "circuits", "random");
     if ("randomize_all".equals(key)) return oneOf(value, "true", "false");
-    return false;
+    return RenderOptions.supported(key, value);
   }
 
   private static boolean oneOf(String value, String... allowed) {

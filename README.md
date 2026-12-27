@@ -45,19 +45,18 @@ The Android app requests no network permission and makes no network requests. It
 
 ## Features
 
-- Continuous vertical streams of luminous abstract marks, with no words or watermark.
-- Green, cyan-blue, and amber palettes.
-- Sparse, balanced, dense, and packed stream counts.
-- Slow, normal, and fast fall speeds.
-- Dim, standard, and bright glow strength.
-- Bars, fragments, and circuit-style geometric marks.
-- Per-setting random choices and randomize-all at each start.
-- Remote-friendly settings and a validated host settings provider.
-- Animation stops when the preview or dream is detached.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Live GPU scene | Luminous glyph streams across independently moving depth planes. | [Architecture](docs/ARCHITECTURE.md) |
+| Scene controls | Choose colors, density, motion, depth, camera, glow and trails. | [Configuration](docs/CONFIGURATION.md) |
+| Performance controls | Set rendering detail and a 24, 30 or 60 fps cap. | [Configuration](docs/CONFIGURATION.md#rendering-controls) |
+| Saved preferences | Keep local choices through an in-place upgrade. | [Installation](docs/INSTALLATION.md) |
+| Host settings | Read supported options and update visual preferences. | [Settings contract](docs/CONFIGURATION.md) |
+
 
 ## Requirements
 
-- Android 6.0 (API 23) or newer with DreamService support.
+- Android 6.0 (API 23) or newer with DreamService and OpenGL ES 2.0 support.
 - ADB for installation from a computer.
 - Android SDK platform 36 and build-tools 36.0.0 for local builds.
 
@@ -79,13 +78,13 @@ Open Signal Rain from the TV launcher to change settings. Each option supports i
 
 ## Screenshots
 
-<table><tr>
-<td><img src="docs/screenshots/signalrain-preview.png" alt="Green luminous geometric rain captured from the running Android TV app"></td>
-<td><img src="docs/screenshots/signalrain-cyan-preview.png" alt="Cyan luminous geometric streams captured from the running app"></td>
-<td><img src="docs/screenshots/signal-rain-settings-api31.png" alt="Signal Rain settings on an Android TV emulator"></td>
-</tr></table>
+Signal Rain 1.1.0 on a Google TV API 34 emulator. Two frames show independent streams moving across the scene. See [verification](docs/VERIFICATION.md) for device details and limits.
 
-Captures come from the running app; device and setting details are recorded in [device verification](docs/VERIFICATION.md).
+<table><tr>
+<td><img src="art/screenshots/preview-v1.1.0-api34.png" alt="Green luminous glyph streams with bright heads and multiple depths"></td>
+<td><img src="art/screenshots/later-v1.1.0-api34.png" alt="A later Signal Rain frame with streams independently moving across the display"></td>
+<td><img src="art/screenshots/settings-v1.1.0-api34.png" alt="Signal Rain 1.1.0 native settings with scene depth and camera controls"></td>
+</tr></table>
 
 ## Building and testing
 
@@ -112,6 +111,7 @@ The app has no third-party runtime dependencies. See [building](docs/BUILDING.md
 
 ## Release notes
 
+- [Version 1.1.0](docs/releases/v1.1.0.md)
 - [Version 1.0.0](docs/releases/v1.0.0.md)
 
 ## License
